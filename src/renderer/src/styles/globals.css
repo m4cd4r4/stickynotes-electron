@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --note-yellow: #fdffb6;
+    --note-blue: #a0c4ff;
+    --note-green: #caffbf;
+    --note-pink: #ffc6ff;
+    --note-white: #fffffc;
+    --note-red: #ffadad;
+    --note-orange: #ffd6a5;
+    --note-purple: #bdb2ff;
+    --note-cyan: #9bf6ff;
+  }
+
+  body {
+    @apply bg-dark-bg text-white antialiased;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+
+  * {
+    @apply outline-none;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/10 backdrop-blur-md border border-white/20;
+  }
+
+  .glass-dark {
+    @apply bg-black/20 backdrop-blur-md border border-white/10;
+  }
+
+  .note-card {
+    @apply rounded-lg p-4 shadow-lg transition-all duration-200;
+    @apply hover:shadow-xl hover:-translate-y-1;
+    @apply cursor-pointer select-none;
+  }
+
+  .note-card.pinned {
+    @apply ring-2 ring-offset-2 ring-offset-dark-bg;
+  }
+
+  .priority-trivial { @apply border-l-4 border-l-gray-400; }
+  .priority-low { @apply border-l-4 border-l-blue-400; }
+  .priority-medium { @apply border-l-4 border-l-yellow-400; }
+  .priority-high { @apply border-l-4 border-l-orange-400; }
+  .priority-critical { @apply border-l-4 border-l-red-500; }
+
+  .color-picker-item {
+    @apply w-6 h-6 rounded-full cursor-pointer transition-transform;
+    @apply hover:scale-110 hover:ring-2 hover:ring-white/50;
+  }
+
+  .color-picker-item.active {
+    @apply ring-2 ring-white scale-110;
+  }
+
+  .btn {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-200;
+    @apply hover:scale-105 active:scale-95;
+  }
+
+  .btn-primary {
+    @apply bg-blue-500 text-white hover:bg-blue-600;
+  }
+
+  .btn-secondary {
+    @apply bg-white/10 text-white hover:bg-white/20;
+  }
+
+  .btn-danger {
+    @apply bg-red-500/80 text-white hover:bg-red-600;
+  }
+
+  .input {
+    @apply w-full px-3 py-2 rounded-lg bg-white/10 border border-white/20;
+    @apply text-white placeholder-white/50;
+    @apply focus:border-blue-400 focus:ring-1 focus:ring-blue-400;
+  }
+
+  .modal-overlay {
+    @apply fixed inset-0 bg-black/60 backdrop-blur-sm;
+    @apply flex items-center justify-center z-50;
+  }
+
+  .modal-content {
+    @apply bg-dark-card rounded-xl p-6 shadow-2xl;
+    @apply border border-white/10 max-w-lg w-full mx-4;
+    @apply animate-slide-up;
+  }
+
+  .attachment-badge {
+    @apply inline-flex items-center gap-1 px-2 py-1 rounded-full;
+    @apply bg-white/10 text-xs text-white/80;
+  }
+
+  .timestamp {
+    @apply text-xs text-white/50;
+  }
+
+  .tag {
+    @apply inline-block px-2 py-0.5 rounded-full text-xs;
+    @apply bg-white/10 text-white/70;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+  }
+}
+
+/* Note colors with slight transparency for glassmorphism */
+.note-yellow { background-color: rgba(253, 255, 182, 0.9); color: #1a1a1a; }
+.note-blue { background-color: rgba(160, 196, 255, 0.9); color: #1a1a1a; }
+.note-green { background-color: rgba(202, 255, 191, 0.9); color: #1a1a1a; }
+.note-pink { background-color: rgba(255, 198, 255, 0.9); color: #1a1a1a; }
+.note-white { background-color: rgba(255, 255, 252, 0.9); color: #1a1a1a; }
+.note-red { background-color: rgba(255, 173, 173, 0.9); color: #1a1a1a; }
+.note-orange { background-color: rgba(255, 214, 165, 0.9); color: #1a1a1a; }
+.note-purple { background-color: rgba(189, 178, 255, 0.9); color: #1a1a1a; }
+.note-cyan { background-color: rgba(155, 246, 255, 0.9); color: #1a1a1a; }
+
+/* Priority ring colors for pinned notes */
+.note-card.pinned.priority-0 { --tw-ring-color: #9ca3af; }
+.note-card.pinned.priority-1 { --tw-ring-color: #60a5fa; }
+.note-card.pinned.priority-2 { --tw-ring-color: #facc15; }
+.note-card.pinned.priority-3 { --tw-ring-color: #fb923c; }
+.note-card.pinned.priority-4 { --tw-ring-color: #ef4444; }
