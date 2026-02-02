@@ -34,6 +34,20 @@ npm run dev
 npm run build
 ```
 
+## VSCode Terminal Fix
+
+When running from VSCode's integrated terminal, the app may show a blank window. This is because VSCode sets `ELECTRON_RUN_AS_NODE=1`, which prevents Electron from initializing properly.
+
+**Fix:** Unset the variable before running:
+
+```bash
+env -u ELECTRON_RUN_AS_NODE npm run dev
+# or
+env -u ELECTRON_RUN_AS_NODE ./node_modules/electron/dist/electron.exe .
+```
+
+The `stickynotes-gui` launcher script handles this automatically.
+
 ## Shared Data
 
 Both the Electron GUI and TUI share the same data:
