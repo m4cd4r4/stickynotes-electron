@@ -89,14 +89,18 @@ export class NoteStorage {
       const data = readFileSync(this.filepath, 'utf-8')
       const notes = JSON.parse(data) as Note[]
 
-      // Ensure all notes have required fields
-      return notes.map(note => ({
-        noteTitle: note.noteTitle || '',
+      // Ensure all notes have required fields and handle legacy formats
+      return notes.map((note: any) => ({
+        // Handle both 'noteTitle' and 'title' fields
+        noteTitle: note.noteTitle || note.title || '',
         content: note.content || '',
-        tags: note.tags || '',
-        priority: note.priority || 0,
+        // Handle tags as either string or array
+        tags: Array.isArray(note.tags) ? note.tags.join(',') : (note.tags || ''),
+        priority: typeof note.priority === 'string'
+          ? (note.priority === 'high' ? 3 : note.priority === 'medium' ? 2 : note.priority === 'low' ? 1 : 0)
+          : (note.priority || 0),
         pinned: note.pinned || false,
-        note_id: note.note_id || uuidv4(),
+        note_id: note.note_id || note.id?.toString() || uuidv4(),
         color: note.color || 'yellow',
         created_at: note.created_at || new Date().toISOString(),
         updated_at: note.updated_at || new Date().toISOString(),
